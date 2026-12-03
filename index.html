@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>CEVA | Painel ANP</title>
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>CEVA Control Tower - Painel ANP Diesel</title>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js"></script>
 <style>
 :root{--nav:#0b2442;--nav2:#071a30;--blue:#075fc7;--bg:#eef3f8;--card:#fff;--text:#173456;--muted:#657d9a;--line:#dae5ef;--red:#e93448;--green:#11a36a;--orange:#ff8519;--shadow:0 4px 18px rgba(32,73,118,.08)}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:12px/1.35 'Segoe UI',Arial,sans-serif}body{overflow-x:hidden}.app{display:grid;grid-template-columns:194px 1fr;min-height:100vh}.side{position:sticky;top:0;height:100vh;background:linear-gradient(180deg,#12345c,#071a30);color:#d9e6f5;padding:13px 10px;display:flex;flex-direction:column}.logo{height:72px;display:grid;place-items:center}.logo img{width:156px;max-height:58px;object-fit:contain;filter:none}.nav{display:grid;gap:4px;margin-top:10px}.nav button{border:0;background:transparent;color:#d9e6f5;text-align:left;padding:12px;border-radius:8px;font-weight:650;cursor:pointer}.nav button.active,.nav button:hover{background:linear-gradient(90deg,#0768cf,#104a83);color:#fff;border-left:3px solid #29a6ff}.foot{margin-top:auto;color:#88a6c7;font-size:10px;padding:10px}.main{min-width:0}.top{height:66px;background:#f8fbff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:7px 18px;position:sticky;top:0;z-index:5}.top h1{margin:0;font-size:20px}.top p{margin:2px 0;color:var(--muted)}.actions{display:flex;gap:8px;align-items:center}.filetag{display:none;background:#edf5fc;border:1px solid var(--line);border-radius:9px;padding:7px 11px;max-width:350px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.btn{border:0;border-radius:9px;background:#0864d8;color:#fff;padding:10px 16px;font-weight:700;cursor:pointer}.theme{border:1px solid var(--line);background:#fff;border-radius:9px;width:38px;height:38px;cursor:pointer}.content{padding:9px 12px 24px;max-width:1700px;margin:auto}.upload{margin:60px auto;max-width:760px;background:#fff;border:2px dashed #a7bfd8;border-radius:16px;padding:48px;text-align:center}.filters{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;background:#f8fbff;border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:9px}.filter label{display:block;text-transform:uppercase;font-size:9px;font-weight:800;margin-bottom:4px}.filter select,.filter input{width:100%;border:1px solid var(--line);border-radius:7px;padding:7px;background:#fff;color:var(--text)}.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.card,.panel{background:var(--card);border:1px solid #e3ebf3;border-radius:10px;box-shadow:var(--shadow)}.card{padding:12px;min-height:106px}.klabel{font-weight:700}.kvalue{font-size:23px;font-weight:850;margin:8px 0 2px}.ksub{color:var(--muted);font-size:10px}.kicon{font-size:28px;float:left;margin-right:10px}.grid-main{display:grid;grid-template-columns:2.2fr 1.05fr .8fr;gap:8px;margin-top:8px}.panel{padding:10px;min-width:0}.panel h3{margin:0 0 2px;font-size:13px}.hint{color:var(--muted);font-size:10px}.chart{height:235px;margin-top:5px}.summary{font-size:12px;line-height:1.45}.summary strong{font-size:13px}.grid-mid{display:grid;grid-template-columns:1.15fr 1.05fr .85fr;gap:8px;margin-top:8px}.grid-low{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.smallchart{height:175px}.tablewrap{overflow:auto;max-height:175px;margin-top:7px}table{width:100%;border-collapse:collapse;font-size:10px}th{background:#11375f;color:#fff;padding:6px;text-align:left;position:sticky;top:0}td{padding:5px 6px;border-bottom:1px solid var(--line)}.page{display:none}.page.active{display:block}.page-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:8px}.section-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.full{grid-column:1/-1}.scrollchart{overflow-x:auto}.scrollchart>div{min-width:900px;height:260px}.empty{padding:30px;text-align:center;color:var(--muted)}.modal{position:fixed;inset:0;background:rgba(3,15,30,.65);z-index:99;display:grid;place-items:center}.modal.hidden,.hidden{display:none}.modalbox{width:min(900px,92vw);max-height:85vh;overflow:auto;background:#fff;border-radius:14px;padding:16px}.modalhead{display:flex;justify-content:space-between}.close{border:0;background:#eef3f8;border-radius:8px;width:34px;height:34px}.dark{--bg:#0d1623;--card:#152238;--text:#ecf4ff;--muted:#9fb1c8;--line:#293b51}.dark .top,.dark .filters,.dark .filter select,.dark .filter input,.dark .theme,.dark .modalbox{background:#111d2d;color:var(--text)}
@@ -202,12 +202,24 @@ function overviewSeries(region,products=produtosSelecionados()){const source=sta
 function renderOverview(last,v){
  const products=produtosSelecionados(),selectedRegion=$('fRegion').value,regs=selectedRegion==='Todas'?regions():[selectedRegion],mean=a=>a.length?a.reduce((q,n)=>q+n,0)/a.length:null,short=r=>r==='CENTRO OESTE'||r==='CENTRO-OESTE'?'CO':r,finalKey=$('fEnd').value,initialKey=$('fStart').value;
  const productLabel=products.length>1?'Diesel Comum + Diesel S10':products[0].replace('OLEO DIESEL S10','Diesel S10').replace('OLEO DIESEL','Diesel Comum');
- const regional=regs.map(region=>[...overviewSeries(region,products)].filter(x=>!finalKey||iso(x.end)<=finalKey).at(-1)).filter(Boolean);
+ const seriesByRegion=new Map(),seriesFor=region=>{if(!seriesByRegion.has(region))seriesByRegion.set(region,overviewSeries(region,products));return seriesByRegion.get(region)};
+ const regional=regs.map(region=>[...seriesFor(region)].filter(x=>!finalKey||iso(x.end)<=finalKey).at(-1)).filter(Boolean);
  const valueLabels={id:'valueLabels',afterDatasetsDraw(c){const{ctx}=c;ctx.save();ctx.fillStyle=getComputedStyle(document.body).color;ctx.textAlign='center';ctx.textBaseline='bottom';ctx.font='600 11px Segoe UI';c.data.datasets.forEach((ds,di)=>{const meta=c.getDatasetMeta(di);meta.data.forEach((el,i)=>{const val=ds.data[i];if(Number.isFinite(val))ctx.fillText(money(val),el.x-4,el.y-4)})});ctx.restore()}};
  let ro=optsCategoria(0);ro.plugins.legend={position:'bottom',labels:{boxWidth:12,padding:16,font:{size:11},color:getComputedStyle(document.body).color}};ro.layout={padding:{top:24}};chart('regionalChart',{type:'bar',data:{labels:regional.map(x=>short(x.region)),datasets:[{label:'Mínimo',data:regional.map(x=>x.min),backgroundColor:'#6eb4ed'},{label:'Média',data:regional.map(x=>x.price),backgroundColor:'#153f72'},{label:'Máximo',data:regional.map(x=>x.max),backgroundColor:'#e93448'}]},options:ro,plugins:[valueLabels]});
- const rows=regional.map(cur=>{const all=overviewSeries(cur.region,products),prev=[...all].filter(x=>iso(x.end)<iso(cur.end)&&(!initialKey||iso(x.end)>=initialKey)).at(-1)||[...all].filter(x=>iso(x.end)<iso(cur.end)).at(-1),variation=prev&&prev.price?cur.price/prev.price-1:null;return{cur,prev,variation}});
+ const rows=regional.map(cur=>{const all=seriesFor(cur.region),prev=[...all].filter(x=>iso(x.end)<iso(cur.end)&&(!initialKey||iso(x.end)>=initialKey)).at(-1)||[...all].filter(x=>iso(x.end)<iso(cur.end)).at(-1),variation=prev&&prev.price?cur.price/prev.price-1:null;return{cur,prev,variation}});
  $('latestTable').innerHTML=`<table><thead><tr><th>REGIÃO</th><th>SEMANA ANTERIOR</th><th>VALOR</th><th>SEMANA ATUAL</th><th>VALOR ATUAL</th><th>VARIAÇÃO</th></tr></thead><tbody>${rows.map(({cur,prev,variation})=>`<tr><td><b>${short(cur.region)}</b></td><td>${prev?dataBR(iso(prev.end)):'—'}</td><td>${prev?money(prev.price):'—'}</td><td>${dataBR(iso(cur.end))}</td><td><b>${money(cur.price)}</b></td><td style="font-weight:700;color:${variation===null?'inherit':variation<0?'#0b8f5b':variation>0?'#d92f44':'inherit'}">${variation===null?'—':pct(variation)}</td></tr>`).join('')}</tbody></table>`;
- const modeKeys=mode=>dateKeysForMode(mode),modeLabels=(keys,mode)=>keys.map(k=>historyLabel(k,mode)),modeValue=(source,key,mode)=>{const a=source.filter(x=>mode==='weekly'?iso(x.end)===key:iso(x.end).slice(0,7)===key).map(x=>x.price).filter(Number.isFinite);return mean(a)};
+ const modeValueCache=new WeakMap(),modeKeys=mode=>dateKeysForMode(mode),modeLabels=(keys,mode)=>keys.map(k=>historyLabel(k,mode)),modeValue=(source,key,mode)=>{
+  let byMode=modeValueCache.get(source);
+  if(!byMode){byMode=new Map();modeValueCache.set(source,byMode)}
+  let periods=byMode.get(mode);
+  if(!periods){
+   const totals=new Map(),counts=new Map();
+   source.forEach(row=>{if(!Number.isFinite(row.price))return;const period=mode==='weekly'?iso(row.end):iso(row.end).slice(0,7);totals.set(period,(totals.get(period)||0)+row.price);counts.set(period,(counts.get(period)||0)+1)});
+   periods=new Map([...totals].map(([period,total])=>[period,total/counts.get(period)]));
+   byMode.set(mode,periods);
+  }
+  return periods.get(key)??null;
+ };
  const compareMode=historyModes.compare,compareKeys=modeKeys(compareMode),compareLabels=modeLabels(compareKeys,compareMode);let lineOpts=opts();lineOpts.plugins.legend.position='bottom';lineOpts.interaction={mode:'index',intersect:false};lineOpts.scales.x.ticks={color:'#637995',autoSkip:true,maxTicksLimit:14,maxRotation:0,minRotation:0};
  const defs=[['OLEO DIESEL','Diesel Comum','#168ee8'],['OLEO DIESEL S10','Diesel S10','#e93448']];chart('compareChart',{type:'line',data:{labels:compareLabels,datasets:defs.map(([p,l,c])=>{const src=state.wr.filter(x=>x.product===p&&regs.includes(x.region)&&inDates(x));return{label:l,data:compareKeys.map(k=>modeValue(src,k,compareMode)),borderColor:c,backgroundColor:c,tension:.2,pointRadius:compareMode==='weekly'?2:4,spanGaps:true}})},options:lineOpts});
  const mainMode=historyModes.history,mainKeys=modeKeys(mainMode),mainLabels=modeLabels(mainKeys,mainMode);$('mainChartTitle').textContent=`🌐 Evolução do preço médio — ${productLabel} (R$/l)`;chart('mainChart',{type:'line',data:{labels:mainLabels,datasets:regs.map((r,i)=>{const src=state.wr.filter(x=>products.includes(x.product)&&x.region===r&&inDates(x));return{label:short(r),data:mainKeys.map(k=>modeValue(src,k,mainMode)),borderColor:colors[regions().indexOf(r)]||colors[i],backgroundColor:colors[regions().indexOf(r)]||colors[i],tension:.2,pointRadius:mainMode==='weekly'?2:4,spanGaps:true}})},options:lineOpts});
@@ -796,7 +808,7 @@ renderCustomerSummary=function(){renderCustomerSummaryBaseExcel();renderClienteR
 function filterMonthLabel(value){if(!value)return'—';const [year,month]=value.split('-');return`${month}/${year}`}
 excelMeta=function(sheet,a1,a2,p1,p2){const product=produtosSelecionados().map(value=>value==='OLEO DIESEL'?'Diesel Comum':'Diesel S10').join(' + '),regional=p1==='D6';return`<div class="excel-meta"><div><b>DATA INICIAL</b><br>${filterMonthLabel($('fStart').value.slice(0,7))}</div><div><b>DATA FINAL</b><br>${filterMonthLabel($('fEnd').value.slice(0,7))}</div><div><b>PRODUTO</b><br>${product}</div><div><b>ABRANGÊNCIA</b><br>${regional?'Regional':'Média Brasil'}</div></div>`};
 Chart.registry.getPlugin('rotulosValores').afterDatasetsDraw=function(chart){
- if(chart.config.type!=='bar'&&chart.canvas.id!=='brCv')return;
+ if(chart.config.type!=='bar')return;
  const isLtl=['ltlAdjustPage','ltlSharePage'].includes(chart.canvas.id);
  const ctx=chart.ctx;ctx.save();
  if(isLtl){
@@ -827,7 +839,6 @@ const renderCustomerSummaryBase=renderCustomerSummary;
 renderCustomerSummary=function(){renderCustomerSummaryBase();const instance=state.charts.clientImpactChart;if(!instance)return;const indices=instance.data.labels.map((_,index)=>index).filter(index=>index%4===0);instance.data.labels=indices.map(index=>instance.data.labels[index]);instance.data.datasets.forEach(dataset=>{dataset.data=indices.map(index=>dataset.data[index])});instance.options.scales.x.ticks={autoSkip:false,maxRotation:0,minRotation:0};instance.update();const hint=$('clientImpactChart').closest('.panel').querySelector('.hint');if(hint)hint.textContent='Exibição a cada 4 meses a partir do início da série; o impacto só aparece quando o gatilho é atingido.'};
 const renderLTLExcelWithImpact=renderLTLExcel;
 renderLTLExcel=function(){renderLTLExcelWithImpact();const product=produtosSelecionados().map(value=>value==='OLEO DIESEL'?'Diesel Comum':'Diesel S10').join(' + ');document.querySelectorAll('#ltl .excel-meta:not(.ltl-period-controls)').forEach((meta,index)=>{const values=[filterMonthLabel($('fStart').value.slice(0,7)),filterMonthLabel($('fEnd').value.slice(0,7)),product,index===0?'Regional':'Média Brasil'];meta.querySelectorAll('div').forEach((item,valueIndex)=>{const heading=item.querySelector('b');item.innerHTML=`<b>${['DATA INICIAL','DATA FINAL','PRODUTO','ABRANGÊNCIA'][valueIndex]}</b><br>${values[valueIndex]}`})})};
-document.querySelector('[data-page="ltl"]')?.addEventListener('click',()=>setTimeout(()=>{if(state.wb?.Sheets['Impactos LTL'])renderLTLExcel()},180));
 </script>
 <style id="impact-page-heading-visibility">#ftl>.page-head,#ltl>.page-head,#cliente>.page-head{display:none!important}#ftlSheetTables .excel-meta{margin:7px 0}#ftlSheetTables .excel-data{margin-top:5px}</style>
 <style id="impact-table-column-alignment">
@@ -950,8 +961,12 @@ render=function(){renderRequestedFinal();if(state.wb){renderFtlSheetTables();upd
 function selectedProductForImpact(){const p=produtosSelecionados();return p.length===1?p[0]:'OLEO DIESEL S10'}
 function impactSnapshot(source,target,product,region){const a=source.filter(x=>x.product===product&&(!region||normalizeRegion(x.region)===normalizeRegion(region))&&iso(x.end)<=target).sort((x,y)=>x.end-y.end),d=a.at(-1)?iso(a.at(-1).end):null,rows=d?a.filter(x=>iso(x.end)===d):[];return rows.length?rows.reduce((q,x)=>q+x.price,0)/rows.length:null}
 function impactVariations(){const product=selectedProductForImpact(),start=activeStart(),end=activeEnd(),selected=$('fRegion').value,region=selected==='Todas'?'SUDESTE':selected;const a=impactSnapshot(state.wr,start,product,region),b=impactSnapshot(state.wr,end,product,region),na=impactSnapshot(state.wbz,start,product),nb=impactSnapshot(state.wbz,end,product);return{region,regional:Number.isFinite(a)&&a?b/a-1:null,national:Number.isFinite(na)&&na?nb/na-1:null}}
+let lastFtlUpdateWorkbook=null,lastFtlUpdateKey='';
 function updateFtlForRegion(){
+ if(document.querySelector('.page.active')?.id!=='ftl')return;
  const v=impactVariations(),vf=$('fVehicle').value,types=vf==='Todos'?['Médios','Pesados']:[vf],ranges=['0–150','151–300','301–600','601–1000','1001–1500','1501–2000','> 2000'];
+ const updateKey=[$('fProduct').value,$('fRegion').value,activeStart(),activeEnd(),vf,v.regional,v.national].join('|');
+ if(state.wb===lastFtlUpdateWorkbook&&updateKey===lastFtlUpdateKey)return;
  const get=(vehicle,scope,range)=>state.ftl.find(x=>x.vehicle===vehicle&&x.scope===scope&&faixaCurta(x.range)===range);
  const colors={Médios:['#153f72','#168ee8'],Pesados:['#e93448','#ff8519']};
  types.forEach(type=>{
@@ -961,6 +976,7 @@ function updateFtlForRegion(){
   chart(shareId,{type:'bar',data:{labels:ranges,datasets:[{label:`Regional • ${v.region}`,data:regionalShares.map(x=>Number.isFinite(x)?x*100:null),backgroundColor:colors[type][0]},{label:'Nacional',data:nationalShares.map(x=>Number.isFinite(x)?x*100:null),backgroundColor:colors[type][1]}]},options:optsCategoria(0)});
   chart(adjustId,{type:'bar',data:{labels:ranges,datasets:[{label:`Regional • ${v.region}`,data:regionalShares.map(x=>Number.isFinite(x)&&Number.isFinite(v.regional)?x*v.regional*100:null),backgroundColor:colors[type][0]},{label:'Nacional',data:nationalShares.map(x=>Number.isFinite(x)&&Number.isFinite(v.national)?x*v.national*100:null),backgroundColor:colors[type][1]}]},options:optsCategoria(0)});
  });
+ lastFtlUpdateWorkbook=state.wb;lastFtlUpdateKey=updateKey;
 }
 function restoreLtlExcelValues(){if(state.wb)forceLtlExactFinal()}
 function syncHistoryChart(scrollId,chartId,mode){
@@ -1182,17 +1198,16 @@ function embeddedOfficialRows(){return EMBEDDED_WEEKLY_ANP.map(([start,end,regio
 
 /* Final page-entry filters and Excel-faithful LTL values */
 function exactLtlFromWorkbook(){if(!state.wb)return;restoreLtlExcelValues()}
-function enterFtlFinal(){if($('fProduct'))$('fProduct').value='OLEO DIESEL S10';if($('fRegion'))$('fRegion').value='Todas';if($('fStart'))$('fStart').value='2026-01-03';if($('fEnd'))$('fEnd').value=latestDieselEnd()||'2026-10-31';if($('fMonthStart'))$('fMonthStart').value='';if($('fMonthEnd'))$('fMonthEnd').value='';render()}
-function enterLtlFinal(){updateWeeklyPeriodDefaults();if($('fProduct'))$('fProduct').value='OLEO DIESEL S10';if($('fRegion'))$('fRegion').value='Todas';if($('fStart'))$('fStart').value='2024-03-03';if($('fEnd'))$('fEnd').value=latestDieselEnd()||'2026-10-31';if($('fMonthStart'))$('fMonthStart').value='';if($('fMonthEnd'))$('fMonthEnd').value='';render();requestAnimationFrame(exactLtlFromWorkbook)}
+function enterFtlFinal(){if($('fProduct'))$('fProduct').value='OLEO DIESEL S10';if($('fRegion'))$('fRegion').value='Todas';if($('fStart'))$('fStart').value='2026-01-03';if($('fEnd'))$('fEnd').value=latestDieselEnd()||'2026-10-31';if($('fMonthStart'))$('fMonthStart').value='';if($('fMonthEnd'))$('fMonthEnd').value='';requestAnimationFrame(()=>{renderFtlWorkbookExact();renderFtlSheetTables()})}
+function enterLtlFinal(){updateWeeklyPeriodDefaults();if($('fProduct'))$('fProduct').value='OLEO DIESEL S10';if($('fRegion'))$('fRegion').value='Todas';if($('fStart'))$('fStart').value='2024-03-03';if($('fEnd'))$('fEnd').value=latestDieselEnd()||'2026-10-31';if($('fMonthStart'))$('fMonthStart').value='';if($('fMonthEnd'))$('fMonthEnd').value='';requestAnimationFrame(exactLtlFromWorkbook)}
 function bindFinalPageEntries(){
  document.querySelectorAll('[data-page="ftl"],a[href="#ftl"],button[data-target="ftl"]').forEach(x=>{if(x.dataset.finalEntry)return;x.dataset.finalEntry='1';x.addEventListener('click',enterFtlFinal,{capture:true})});
- document.querySelectorAll('[data-page="ltl"],a[href="#ltl"],button[data-target="ltl"]').forEach(x=>{if(x.dataset.finalEntry)return;x.dataset.finalEntry='1';x.addEventListener('click',()=>setTimeout(enterLtlFinal,0))});
 }
 const finalPatchRenderBase=render;render=function(){finalPatchRenderBase();bindFinalPageEntries();requestAnimationFrame(()=>{exactLtlFromWorkbook();const d=document.querySelector('#regioes .raw-panel');if(d)d.style.display='block'})};
 document.addEventListener('DOMContentLoaded',bindFinalPageEntries);
 
 /* Restored regional detail and recalculated LTL logic */
-function restoreRegionalDetailNow(){const panel=document.querySelector('#regioes>.raw-panel');if(panel){panel.style.display='block';panel.style.visibility='visible';panel.style.opacity='1'};try{renderRaw('reg','Historico ANP - Regiões','rawRegioes','rawRegioesPager')}catch(e){console.error(e)}}
+function restoreRegionalDetailNow(){if(document.querySelector('.page.active')?.id!=='regioes')return;const panel=document.querySelector('#regioes>.raw-panel');if(panel){panel.style.display='block';panel.style.visibility='visible';panel.style.opacity='1'};try{renderRaw('reg','Historico ANP - Regiões','rawRegioes','rawRegioesPager')}catch(e){console.error(e)}}
 function ltlLatestAtOrAfter(rows,target,product,region){const eligible=rows.filter(x=>x.product===product&&(!region||normalizeRegion(x.region)===normalizeRegion(region))&&iso(x.end)>=target).sort((a,b)=>a.end-b.end);if(!eligible.length)return null;const d=iso(eligible[0].end),a=eligible.filter(x=>iso(x.end)===d),price=a.reduce((q,x)=>q+x.price,0)/a.length;return{date:d,price}}
 function ltlLatestAtOrBefore(rows,target,product,region){const eligible=rows.filter(x=>x.product===product&&(!region||normalizeRegion(x.region)===normalizeRegion(region))&&iso(x.end)<=target).sort((a,b)=>a.end-b.end);if(!eligible.length)return null;const d=iso(eligible.at(-1).end),a=eligible.filter(x=>iso(x.end)===d),price=a.reduce((q,x)=>q+x.price,0)/a.length;return{date:d,price}}
 function ltlPct(v){return Number.isFinite(v)?(v*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%':'–'}
@@ -1215,6 +1230,7 @@ document.addEventListener('DOMContentLoaded',()=>setTimeout(restoreRegionalDetai
 
 /* Stable regional detail and workbook-exact FTL defaults */
 function finalRegionalDetail(){
+ if(document.querySelector('.page.active')?.id!=='regioes')return;
  const panel=document.querySelector('#regioes>.regional-detail-fixed');if(!panel)return;
  panel.style.setProperty('display','block','important');panel.style.setProperty('visibility','visible','important');
  renderRaw('reg','Historico ANP - Regiões','rawRegioes','rawRegioesPager');
@@ -1233,6 +1249,7 @@ function ftlExactVehicleTable(title,subtitle,scope,regionFilter,regionalVariatio
  return `<div><h3 class="ftl-vehicle-title">Veículos ${title.toLowerCase()}</h3><div class="ftl-vehicle-sub">${subtitle}</div><table class="ftl-x-table"><thead><tr><th>Faixa de distância [KM]</th><th>Share Combustível</th><th>Região</th><th>Reajuste</th></tr></thead><tbody>${rows||'<tr><td colspan="4">Sem dados para a região e período selecionados.</td></tr>'}</tbody></table></div>`;
 }
 function renderFtlWorkbookExact(){
+ if(document.querySelector('.page.active')?.id!=='ftl')return;
  const root=$('ftlWorkbookView');if(!root||!state.wb)return;
  const interval=operationalInterval(),product=interval.product,regionFilter=$('fRegion').value,selectedRegions=regions().filter(region=>regionFilter==='Todas'||head(region)===head(regionFilter));
  const regional=selectedRegions.map(region=>{const initial=exactSnapshot(state.wr,interval.start,product,region),final=exactSnapshot(state.wr,interval.end,product,region);return{region,initial,final,variation:initial&&final&&initial.price?final.price/initial.price-1:null}});
@@ -1257,16 +1274,20 @@ function enterLtlDefaultsExact(){
  if($('fMonthStart'))$('fMonthStart').value='';if($('fMonthEnd'))$('fMonthEnd').value='';
  if($('fStart'))$('fStart').value='2024-03-03';
  if($('fEnd'))$('fEnd').value=latestDieselEnd()||'2026-10-31';
- render();requestAnimationFrame(renderLtlWorkbookExact);
+ forceLtlExactFinal();
 }
 function bindLtlDefaultsExact(){bindLtlPeriodControls();document.querySelectorAll('[data-page="ltl"],a[href="#ltl"],button[data-target="ltl"]').forEach(x=>{if(x.dataset.ltlExactBound)return;x.dataset.ltlExactBound='1';x.addEventListener('click',()=>setTimeout(enterLtlDefaultsExact,0))})}
-function renderRegionalHistoryShared(){const panel=document.querySelector('#regioes>.regional-history-shared');if(!panel)return;panel.style.setProperty('display','block','important');renderRaw('reg','Historico ANP - Regiões','rawRegioes','rawRegioesPager')}
+function renderRegionalHistoryShared(){if(document.querySelector('.page.active')?.id!=='regioes')return;const panel=document.querySelector('#regioes>.regional-history-shared');if(!panel)return;panel.style.setProperty('display','block','important');renderRaw('reg','Historico ANP - Regiões','rawRegioes','rawRegioesPager')}
 const ltlExactRenderBase=render;render=function(){ltlExactRenderBase();bindLtlDefaultsExact();requestAnimationFrame(()=>{renderLtlWorkbookExact();renderRegionalHistoryShared()})};
 document.addEventListener('DOMContentLoaded',()=>{bindLtlDefaultsExact();setTimeout(renderRegionalHistoryShared,180)});
 
 /* FINAL AUTHORITY: keep LTL exact and regional history visible after all older render layers */
+let lastLtlRenderedWorkbook=null,lastLtlRenderedKey='';
 function forceLtlExactFinal(){
  if(!state.wb||!document.getElementById('ltlVarRegional'))return;
+ const isLtlActive=document.querySelector('.page.active')?.id==='ltl';
+ const renderKey=[$('fProduct').value,activeStart(),activeEnd(),$('ltlRegionalStart')?.value,$('ltlRegionalEnd')?.value,$('ltlNationalStart')?.value,$('ltlNationalEnd')?.value].join('|');
+ if(isLtlActive&&state.wb===lastLtlRenderedWorkbook&&renderKey===lastLtlRenderedKey)return;
  const sheet='Impactos LTL',parsed=parseLTL();
  const interval=operationalInterval(),regionalStart=$('ltlRegionalStart')?.value||interval.start,regionalEnd=$('ltlRegionalEnd')?.value||interval.end,nationalStart=$('ltlNationalStart')?.value||interval.start,nationalEnd=$('ltlNationalEnd')?.value||interval.end,productLabel=interval.product==='OLEO DIESEL S10'?'Diesel S10':'Diesel Comum';
  const snapshots=regions().map(region=>{const initial=ltlLatestAtOrAfter(state.wr,regionalStart,interval.product,region),final=ltlLatestAtOrBefore(state.wr,regionalEnd,interval.product,region);return{region,initial,final,variation:initial&&final&&initial.price?final.price/initial.price-1:null}});
@@ -1281,6 +1302,7 @@ function forceLtlExactFinal(){
   return{...x,adjust:Number.isFinite(x.share)&&Number.isFinite(variation)?x.share*variation:null};
  });
  state.ltl=impactRows;
+ if(!isLtlActive)return;
  const meta=(initial,final,product,scope)=>`<div class="ltl-meta"><div><b>DATA INICIAL</b>${initial&&initial!=='—'?dataBR(initial):'—'}</div><div><b>DATA FINAL</b>${final&&final!=='—'?dataBR(final):'—'}</div><div><b>PRODUTO</b>${product}</div><div><b>ABRANGÊNCIA</b>${scope}</div></div>`;
  const regionalRows=snapshots.map(x=>({region:x.region,initial:x.initial?.price,final:x.final?.price,variation:x.variation}));
  const money=value=>Number.isFinite(value)?'R$ '+value.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'–';
@@ -1317,10 +1339,12 @@ function forceLtlExactFinal(){
  document.getElementById('ltlData').innerHTML=table(impactRows.map(x=>({...x,km:Number.isFinite(x.km)?`${Math.round(x.km).toLocaleString('pt-BR')} km`:''})),['scope','region','uf','km','share','adjust']);
  document.getElementById('ltlData').closest('.panel').querySelector('h3').textContent='Tabela completa — Impactos LTL';
  document.getElementById('ltlPager').replaceChildren();
+ lastLtlRenderedWorkbook=state.wb;lastLtlRenderedKey=renderKey;
 }
 exactLtlFromWorkbook=forceLtlExactFinal;
 renderLtlRecalculated=forceLtlExactFinal;
 function forceRegionalHistoryFinal(){
+ if(document.querySelector('.page.active')?.id!=='regioes')return;
  const page=document.getElementById('regioes');if(!page)return;
  page.querySelectorAll(':scope > .regional-history-final-authority,:scope > .regional-detail-fixed').forEach(panel=>panel.remove());
  const panel=page.querySelector(':scope > .regional-history-shared');if(!panel)return;
@@ -1389,7 +1413,7 @@ function renderClienteContratosFinal(){
  if(clienteHistoricoChartFinal){clienteHistoricoChartFinal.destroy();clienteHistoricoChartFinal=null}
  if(lastDates.length)clienteHistoricoChartFinal=new Chart($('clienteContratosChart'),{type:'line',data:{labels,datasets:selectedContracts.map((contract,index)=>{const points=new Map(contract.history.map(point=>[dateKey(point.end),point.variation]));return{label:contract.name,data:lastDates.map(key=>points.get(key)??null),borderColor:colors[index%colors.length],backgroundColor:colors[index%colors.length],pointRadius:2,borderWidth:2,tension:.2,spanGaps:true}})},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',labels:{boxWidth:10}},tooltip:{callbacks:{label:item=>`${item.dataset.label}: ${percentText(item.parsed.y)}`}}},scales:{x:{grid:{display:false}},y:{ticks:{callback:value=>Number(value).toLocaleString('pt-BR')+'%'},grid:{display:false}}}}});
 }
-function forceRequestedFinal(){forceLtlExactFinal();forceRegionalHistoryFinal()}
+function forceRequestedFinal(){const page=document.querySelector('.page.active')?.id;if(page==='ltl')forceLtlExactFinal();else if(page==='regioes')forceRegionalHistoryFinal()}
 const absoluteFinalRender=render;render=function(){absoluteFinalRender();setTimeout(forceRequestedFinal,0);setTimeout(forceRequestedFinal,80)};
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>setTimeout(forceRequestedFinal,120)));
 document.addEventListener('DOMContentLoaded',()=>setTimeout(forceRequestedFinal,250));
@@ -1444,4 +1468,213 @@ document.querySelectorAll('.nav button[data-page]').forEach(button=>button.addEv
  ltlLatestAtOrAfter=function(rows,target,product,region){return ltlSnapshotForSelectedDate(rows,target,product,region,'after')};
  ltlLatestAtOrBefore=function(rows,target,product,region){return ltlSnapshotForSelectedDate(rows,target,product,region,'before')};
 })();
+
+const evolutionReadabilityStyle=document.createElement('style');
+evolutionReadabilityStyle.textContent=`
+ #overview #mainScroll,#overview #compareScroll,#brasil #brEvolutionScroll,
+ #regioes .section-grid>.panel.full .scrollchart{
+  overflow-x:hidden!important;overflow-y:hidden!important;scrollbar-width:none!important;
+ }
+ #overview #mainScroll>.history-inner,#overview #compareScroll>.history-inner,
+ #brasil #brEvolutionScroll>div,#regioes .section-grid>.panel.full .scrollchart>div{
+  width:100%!important;min-width:0!important;height:260px!important;min-height:0!important;
+ }
+ #overview .history-full-row{border-color:#d6e2ee!important}
+ #overview .history-full-row .chart-caption{font-size:10px!important;color:var(--muted)!important}
+ #brasil .br-evolution-final{min-height:310px!important}
+ #brasil .br-evolution-final .br-scroll{height:270px!important}
+ #brasil .br-evolution-final .br-scroll>div{height:250px!important}
+ #regioes .section-grid>.panel.full .scrollchart{height:270px!important}
+ @media(max-width:760px){
+  #overview #mainScroll>.history-inner,#overview #compareScroll>.history-inner,
+  #brasil #brEvolutionScroll>div,#regioes .section-grid>.panel.full .scrollchart>div{
+   height:230px!important;
+  }
+ }
+`;
+document.head.append(evolutionReadabilityStyle);
+
+function syncHistoryChart(scrollId,chartId){
+ const scroll=typeof scrollId==='string'?$(scrollId):scrollId;
+ const canvas=$(chartId),instance=state.charts[chartId]||Chart.getChart(canvas);
+ if(!scroll||!canvas||!instance||scroll.clientWidth===0)return;
+ const width=Math.floor(scroll.clientWidth),height=chartId==='clienteContratosChart'?270:250;
+ const inner=canvas.parentElement;
+ inner.style.setProperty('width','100%','important');
+ inner.style.setProperty('min-width','0','important');
+ inner.style.setProperty('height',`${height}px`,'important');
+ canvas.style.setProperty('width',`${width}px`,'important');
+ canvas.style.setProperty('height',`${height}px`,'important');
+ scroll.style.setProperty('overflow-x','hidden','important');
+ scroll.style.setProperty('overflow-y','hidden','important');
+
+ const options={...(instance.config.options||{})};
+ options.responsive=true;
+ options.maintainAspectRatio=false;
+ options.interaction={...(options.interaction||{}),mode:'index',intersect:false};
+ options.plugins={...(options.plugins||{})};
+ options.plugins.legend={...(options.plugins.legend||{}),position:'top',align:'start',
+  labels:{boxWidth:9,boxHeight:9,usePointStyle:true,padding:12,font:{size:10}}};
+ options.plugins.tooltip={...(options.plugins.tooltip||{}),mode:'index',intersect:false};
+ options.scales={...(options.scales||{})};
+ options.scales.x={...(options.scales.x||{}),grid:{...(options.scales.x?.grid||{}),display:false},
+  ticks:{...(options.scales.x?.ticks||{}),autoSkip:true,maxTicksLimit:chartId==='clienteContratosChart'?10:9,maxRotation:0,minRotation:0,font:{size:9}}};
+ options.scales.y={...(options.scales.y||{}),grid:{...(options.scales.y?.grid||{}),color:'rgba(101,125,154,.14)',drawBorder:false},
+  ticks:{...(options.scales.y?.ticks||{}),color:'#657d9a',maxTicksLimit:5,font:{size:9}}};
+
+ if(['mainChart','compareChart','brEvolution','regChart','clientChart'].includes(chartId)){
+  options.scales.y.ticks.callback=value=>`R$ ${Number(value).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+  options.plugins.tooltip={...(options.plugins.tooltip||{}),callbacks:{
+   ...(options.plugins.tooltip?.callbacks||{}),
+   label:item=>`${item.dataset.label}: R$ ${Number(item.parsed.y).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}`
+  }};
+ }
+ instance.data.datasets.forEach(dataset=>{
+  if(instance.config.type!=='line')return;
+  dataset.borderWidth=2.5;
+  dataset.pointRadius=0;
+  dataset.pointHoverRadius=4;
+  dataset.pointHitRadius=8;
+  dataset.tension=.22;
+ });
+  instance.config.options=options;
+ instance.resize(width,height);
+ instance.update('none');
+}
+
+function polishEvolutionCharts(){
+ const page=document.querySelector('.page.active')?.id;
+ if(page==='overview')refreshOverviewHistoryCharts();
+ else refreshOtherEvolutionCharts();
+ for(const id of ['mainChart','compareChart','brEvolution','regChart','clientChart','clienteContratosChart','brCv']){
+  const canvas=$(id),instance=canvas&&(state.charts[id]||Chart.getChart(canvas));
+  if(!canvas||!instance)continue;
+  const scroll=canvas.closest('.history-scroll,.br-scroll,.scrollchart')||canvas.parentElement;
+  syncHistoryChart(scroll,id);
+ }
+ document.querySelectorAll('#overview .history-full-row .chart-caption').forEach(caption=>{
+  caption.textContent='Mensal para leitura rápida; alterne para Semanal para ver cada publicação.';
+ });
+}
+
+const readableEvolutionRender=render;
+render=function(){
+ readableEvolutionRender();
+ requestAnimationFrame(()=>requestAnimationFrame(polishEvolutionCharts));
+};
+window.addEventListener('resize',()=>requestAnimationFrame(polishEvolutionCharts));
+document.addEventListener('click',event=>{
+ if(event.target.closest('.nav button[data-page],.period-switch button,.br-mode button,#regModeSwitch button')){
+  requestAnimationFrame(()=>requestAnimationFrame(polishEvolutionCharts));
+ }
+});
+const renderBrasilFilteredAuxBeforeNationalCvFix=renderBrasilFilteredAux;
+renderBrasilFilteredAux=function(){
+ renderBrasilFilteredAuxBeforeNationalCvFix();
+ const monthly=viewMonthly(),mode=monthly?'monthly':'weekly',source=brDieselRows(monthly?state.mb:state.wbz),filter=$('fProduct').value;
+ const products=filter==='Todos'?['OLEO DIESEL','OLEO DIESEL S10']:[filter],rows=source.filter(row=>products.includes(row.product));
+ const keys=brKeys(mode,rows),labels=keys.map(key=>brLabel(key,mode)),palette={ 'OLEO DIESEL':'#168ee8','OLEO DIESEL S10':'#e93448' };
+ chart('brCv',{type:'line',data:{labels,datasets:products.map(product=>{
+  const productRows=rows.filter(row=>row.product===product);
+  return{label:product==='OLEO DIESEL'?'Diesel Comum':'Diesel S10',data:keys.map(key=>{const value=brPeriodValue(productRows,key,mode,'cv');return Number.isFinite(value)?value*100:null}),borderColor:palette[product],backgroundColor:palette[product],pointRadius:monthly?3:2,spanGaps:true};
+ })},options:brTwelveAxisOpts('percent')});
+};
+const rawDataBeforeCache=rawData,rawDataCacheByWorkbook=new WeakMap();
+rawData=function(sheet,dieselOnly=false){
+ if(!state.wb)return rawDataBeforeCache(sheet,dieselOnly);
+ let cache=rawDataCacheByWorkbook.get(state.wb);
+ if(!cache){cache=new Map();rawDataCacheByWorkbook.set(state.wb,cache)}
+ const key=sheet+'|'+dieselOnly;
+ if(!cache.has(key))cache.set(key,rawDataBeforeCache(sheet,dieselOnly));
+ return cache.get(key);
+};
+const chartBeforeReuse=chart;
+chart=function(id,config){
+ const current=state.charts[id],canvas=$(id);
+ if(current&&current.canvas===canvas&&current.config.type===config.type){
+  current.config.data=config.data;
+  current.config.options=config.options||opts();
+  current.config.plugins=config.plugins||[];
+  current.update('none');
+  return current;
+ }
+ return chartBeforeReuse(id,config);
+};
+let overviewRenderWorkbook=null,overviewRenderKey='';
+function renderOverviewDashboard(){
+ const renderKey=JSON.stringify([
+  $('fProduct').value,$('fRegion').value,$('fPeriod').value,$('fOperation').value,$('fVehicle').value,
+  activeStart(),activeEnd(),$('fMonthStart').value,$('fMonthEnd').value,
+  historyModes.history,historyModes.compare,$('ltlRegionalStart')?.value,$('ltlRegionalEnd')?.value,
+  $('ltlNationalStart')?.value,$('ltlNationalEnd')?.value
+ ]);
+ if(state.wb===overviewRenderWorkbook&&renderKey===overviewRenderKey)return;
+ forceLtlExactFinal();
+ const rows=selected(),last=rows.at(-1),previous=rows.at(-2),variation=last&&previous?last.price/previous.price-1:NaN;
+ const first=rows[0],accumulated=last&&first?last.price/first.price-1:NaN;
+ $('kPrice').textContent=money(last?.price);
+ $('kPriceSub').textContent=last?`${last.product} | ${last.region} | ${dataBR(iso(last.end))} | ${Number(last.stations||0).toLocaleString('pt-BR')} postos`:'–';
+ $('kVar').textContent=pct(variation);
+ $('kAccum').textContent=pct(accumulated);
+ const contract=state.mb.filter(x=>x.product==='OLEO DIESEL').sort((a,b)=>a.end-b.end),contractLast=contract.at(-1),contractVariation=contractLast?contractLast.price/5.02-1:NaN;
+ $('kTrigger').innerHTML=`${Math.abs(contractVariation)>=.1?'🔴 Atingido':'🟢 Não atingido'}`;
+ const operational=operationalVariation(),vehicle=$('fVehicle').value;
+ const ftlRows=state.ftl.filter(x=>x.scope==='Regional'&&(vehicle==='Todos'||x.vehicle===vehicle));
+ const ltlRows=state.ltl.filter(x=>x.scope==='Regional'&&($('fRegion').value==='Todas'||x.region.toUpperCase()===$('fRegion').value.toUpperCase()));
+ const average=values=>values.length?values.reduce((sum,value)=>sum+value,0)/values.length:NaN;
+ $('kFtl').textContent=pct(average(ftlRows.map(x=>x.share*operational).filter(Number.isFinite)));
+ $('kLtl').textContent=pct(average(ltlRows.map(x=>x.share*operational).filter(Number.isFinite)));
+ try{renderOverview(last,variation);overviewRenderWorkbook=state.wb;overviewRenderKey=renderKey}
+ catch(error){console.error('Falha na Visão Geral:',error)}
+ renderDetalhe();
+}
+function renderRegionalDashboard(){
+ forceLtlExactFinal();
+ renderPagesLegacy();
+ renderRegionalEvolutionFixed();
+ bindRegionalModes();
+ renderPageKpis();
+ forceRegionalHistoryFinal();
+ renderDetalhe();
+ lastLtlRenderedWorkbook=null;
+ lastLtlRenderedKey='';
+}
+const fullRenderBeforeOverviewOptimization=render;
+render=function(){
+ if(state.wb){
+  const activePage=document.querySelector('.page.active')?.id;
+  if(activePage==='overview'){
+   renderOverviewDashboard();
+   requestAnimationFrame(()=>requestAnimationFrame(polishEvolutionCharts));
+   return;
+  }
+  if(activePage==='brasil'){
+   renderBrasilPage();
+   renderDetalhe();
+   return;
+  }
+  if(activePage==='regioes'){
+   renderRegionalDashboard();
+   return;
+  }
+  if(activePage==='ftl'){
+   forceLtlExactFinal();
+   renderFtlWorkbookExact();
+   renderFtlSheetTables();
+   renderDetalhe();
+   return;
+  }
+  if(activePage==='ltl'){
+   forceLtlExactFinal();
+   renderDetalhe();
+   return;
+  }
+ }
+ fullRenderBeforeOverviewOptimization();
+};
+document.querySelectorAll('.nav button[data-page="regioes"]').forEach(button=>button.addEventListener('click',()=>setTimeout(renderRegionalDashboard,0)));
 </script>
+<style id="ltl-destination-chart-size">
+#ltl .section-grid .panel:has(#ltlRegionalComparePage){min-height:310px}
+#ltl .section-grid .panel:has(#ltlRegionalComparePage) .chart{height:250px!important;min-height:250px!important}
+</style>
